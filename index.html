@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tara Agarwal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700;800&family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-emerald: #0c2b21;
+      --emerald-card: #12382c;
+      --emerald-elevated: #19493a;
+      --cream: #fbf5e8;
+      --cream-soft: #efe3ca;
+      --cream-muted: #c7d5cd;
+      --gold: #dfb258;
+      --gold-bright: #f2cf82;
+      --ink-dark: #071b14;
+      --shadow-gold: rgba(223, 178, 88, 0.25);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-emerald);
+      color: var(--cream);
+      min-height: 100dvh;
+      max-width: 100%;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(223, 178, 88, 0.14), transparent 44%),
+        radial-gradient(circle at 84% 82%, rgba(36, 107, 84, 0.45), transparent 50%),
+        radial-gradient(rgba(251, 245, 232, 0.13) 1.1px, transparent 1.1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    button, a, .article-box, .planet-core, .sat-btn, .chip-btn, .top-link {
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.35rem clamp(1.25rem, 5vw, 3.5rem) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+      z-index: 30;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--emerald-card);
+      border: 1.8px solid var(--ink-dark);
+      border-radius: 14px 18px 14px 16px;
+      padding: 0.45rem 0.85rem;
+      box-shadow: 3px 3px 0px var(--ink-dark), 5px 5px 0px var(--shadow-gold);
+    }
+
+    .brand-monogram {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--gold);
+      color: var(--ink-dark);
+      border: 1.6px solid var(--ink-dark);
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-weight: 900;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .top-nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.44rem 0.9rem;
+      border: 1.8px solid var(--ink-dark);
+      border-radius: 999px;
+      background: var(--emerald-card);
+      color: var(--cream-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0px var(--ink-dark);
+      transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .top-link:hover {
+      transform: translateY(-1px);
+      background: var(--emerald-elevated);
+      color: var(--gold-bright);
+    }
+
+    .top-link.active {
+      background: var(--gold);
+      color: var(--ink-dark);
+      box-shadow: 3px 3px 0px var(--shadow-gold);
+    }
+
+    /* =======================================================
+       MAIN CONTENT STAGE
+       ======================================================= */
+    .stage {
+      width: 100%;
+      max-width: 880px;
+      margin: auto 0 auto clamp(1.5rem, 6.5vw, 5.5rem);
+      padding: 2.1rem 11.5rem 3rem 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: sketchFade 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sketchFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.76fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .sketch-photo-frame {
+      background: var(--emerald-card);
+      border: 2.2px solid var(--ink-dark);
+      border-radius: 18px 14px 20px 15px / 15px 20px 14px 18px;
+      padding: 0.7rem 0.7rem 1.15rem 0.7rem;
+      box-shadow: 6px 6px 0px var(--ink-dark), 11px 11px 0px var(--shadow-gold);
+      transform: rotate(1.8deg);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sketch-photo-frame:hover {
+      transform: rotate(0deg) translate(-2px, -2px);
+      box-shadow: 8px 8px 0px var(--ink-dark), 13px 13px 0px rgba(223, 178, 88, 0.32);
+    }
+
+    .sketch-photo-frame img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      border: 1.8px solid var(--ink-dark);
+      border-radius: 12px;
+      background: var(--emerald-elevated);
+    }
+
+    .photo-caption {
+      margin-top: 0.7rem;
+      padding: 0 0.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.04em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 1.5px solid var(--ink-dark);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.15rem, 4.7vw, 3.55rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+      color: var(--cream);
+      font-variation-settings: "SOFT" 50, "WONK" 0;
+    }
+
+    .hero-name {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(2.3rem, 5.1vw, 3.85rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.12;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--gold-bright) 52%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(3px 3px 0px var(--ink-dark));
+    }
+
+    .hero-name .surname {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .gold-hl {
+      color: var(--gold-bright);
+    }
+
+    .bio {
+      font-size: 1.05rem;
+      color: var(--cream-muted);
+      line-height: 1.76;
+      letter-spacing: -0.005em;
+      max-width: 560px;
+      margin-bottom: 1.9rem;
+    }
+
+    .bio strong {
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-sketch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.55rem;
+      border: 2px solid var(--ink-dark);
+      border-radius: 14px 18px 15px 16px / 16px 14px 18px 15px;
+      background: var(--gold);
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: -0.01em;
+      box-shadow: 4px 4px 0px var(--ink-dark);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn-sketch:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink-dark);
+      background: var(--gold-bright);
+    }
+
+    .btn-sketch:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0px var(--ink-dark);
+    }
+
+    .btn-sketch.secondary {
+      background: var(--cream);
+      color: var(--ink-dark);
+    }
+
+    .btn-sketch.secondary:hover {
+      background: var(--cream-soft);
+    }
+
+    /* Skills Section */
+    .filter-row {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.45rem;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      padding: 0.52rem 1.12rem;
+      border: 1.8px solid var(--ink-dark);
+      border-radius: 999px;
+      background: var(--emerald-card);
+      color: var(--cream);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.8rem;
+      box-shadow: 2px 2px 0px var(--ink-dark);
+      transition: all 0.16s ease;
+    }
+
+    .chip-btn:hover {
+      transform: translateY(-1px);
+      background: var(--emerald-elevated);
+      color: var(--gold-bright);
+    }
+
+    .chip-btn.active {
+      background: var(--gold);
+      color: var(--ink-dark);
+      box-shadow: 3px 3px 0px var(--shadow-gold);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.05rem;
+    }
+
+    .skill-box {
+      background: var(--emerald-card);
+      border: 2px solid var(--ink-dark);
+      border-radius: 16px 12px 18px 14px / 14px 18px 12px 16px;
+      padding: 1.15rem 1.2rem;
+      box-shadow: 4px 4px 0px var(--ink-dark);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .skill-box:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink-dark), 8px 8px 0px var(--shadow-gold);
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.65rem;
+      color: var(--cream);
+    }
+
+    .skill-top span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .sketch-bar {
+      height: 9px;
+      border: 1.6px solid var(--ink-dark);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-emerald);
+    }
+
+    .sketch-fill {
+      height: 100%;
+      width: var(--pct, 0%);
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      border-radius: 999px;
+    }
+
+    /* Articles List (Title + Likes + Direct Dev.to Link) */
+    .articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .article-box {
+      background: var(--emerald-card);
+      border: 2px solid var(--ink-dark);
+      border-radius: 16px 14px 18px 12px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      color: var(--cream);
+      box-shadow: 4px 4px 0px var(--ink-dark);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .article-box:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink-dark), 8px 8px 0px var(--shadow-gold);
+      background: var(--emerald-elevated);
+    }
+
+    .article-box:hover .article-arrow {
+      transform: translate(3px, -2px);
+      color: var(--gold-bright);
+    }
+
+    .art-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    .like-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background: var(--bg-emerald);
+      border: 1.4px solid var(--ink-dark);
+      color: var(--gold-bright);
+      font-size: 0.72rem;
+    }
+
+    .article-box h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--cream);
+      line-height: 1.38;
+    }
+
+    .article-arrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+      transition: transform 0.18s ease, color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .devto-profile-row {
+      margin-top: 1.35rem;
+    }
+
+    /* =======================================================
+       CLEAN PLANET TOOLBAR (ONLY ROUND ORBS, NO SIDE BOXES)
+       ======================================================= */
+    .planet-nav {
+      position: fixed;
+      right: -36px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 190px;
+      height: 190px;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .planet-core {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 26%, var(--emerald-elevated), var(--emerald-card) 70%, var(--ink-dark));
+      border: 2.2px solid var(--ink-dark);
+      box-shadow: 4px 4px 0px var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.12rem;
+      pointer-events: auto;
+      transition: transform 0.2s ease;
+    }
+
+    .planet-core:hover {
+      transform: scale(1.05);
+    }
+
+    .core-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    .core-txt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+    }
+
+    .sat-btn {
+      position: absolute;
+      pointer-events: auto;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+    }
+
+    .sat-1 { top: 14px; left: 26px; }
+    .sat-2 { top: 50%; left: -2px; transform: translateY(-50%); }
+    .sat-3 { bottom: 14px; left: 26px; }
+
+    .sat-orb {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--ink-dark);
+      border: 2px solid var(--ink-dark);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 3px 3px 0px var(--ink-dark);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sat-btn:hover .sat-orb,
+    .sat-btn.active .sat-orb {
+      background: var(--gold);
+      transform: scale(1.12);
+      box-shadow: 4px 4px 0px var(--ink-dark);
+    }
+
+    /* =======================================================
+       TABLET & MOBILE FRIENDLY ADAPTATION
+       ======================================================= */
+    @media (max-width: 960px) {
+      .stage {
+        margin: auto 0;
+        padding: 2rem 10rem 2.5rem 1.25rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 1.6rem;
+      }
+
+      .sketch-photo-frame {
+        max-width: 245px;
+        transform: rotate(-1.5deg);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-bar {
+        padding: 0.85rem 0.95rem 0 0.95rem;
+        padding-right: 5.8rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+      }
+
+      .brand-mark {
+        padding: 0.36rem 0.68rem;
+        gap: 0.5rem;
+      }
+
+      .brand-monogram {
+        width: 26px;
+        height: 26px;
+        font-size: 0.82rem;
+      }
+
+      .brand-title {
+        font-size: 0.8rem;
+      }
+
+      .top-nav-pills {
+        gap: 0.35rem;
+        width: 100%;
+      }
+
+      .top-link {
+        padding: 0.34rem 0.62rem;
+        font-size: 0.68rem;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+
+      .stage {
+        margin: 0;
+        max-width: 100%;
+        padding: 1.35rem 1rem 2.8rem 1rem;
+      }
+
+      h1 {
+        font-size: clamp(1.9rem, 8.2vw, 2.5rem);
+      }
+
+      .hero-name {
+        font-size: clamp(1.95rem, 8.2vw, 2.55rem);
+      }
+
+      .bio {
+        font-size: 0.99rem;
+        margin-bottom: 1.45rem;
+      }
+
+      .btn-group {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .btn-sketch {
+        width: 100%;
+        text-align: center;
+        padding: 0.82rem 1.2rem;
+      }
+
+      .sketch-photo-frame {
+        max-width: 220px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .article-box {
+        padding: 1rem 1.15rem;
+      }
+
+      .planet-nav {
+        right: -34px;
+        top: 8px;
+        transform: scale(0.58);
+        transform-origin: top right;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP SKETCH HEADER BAR -->
+  <header class="top-bar">
+    <div class="brand-mark">
+      <span class="brand-monogram">T</span>
+      <div class="brand-meta">
+        <span class="brand-title">Tara Agarwal</span>
+      </div>
+    </div>
+
+    <div class="top-nav-pills" role="tablist" aria-label="Quick Sections">
+      <button type="button" class="top-link active" data-top="about" onclick="goSection('about', 'ABOUT', '01')">About</button>
+      <button type="button" class="top-link" data-top="skills" onclick="goSection('skills', 'SKILLS', '02')">Skills</button>
+      <button type="button" class="top-link" data-top="articles" onclick="goSection('articles', 'DEV.TO', '03')">Articles</button>
+    </div>
+  </header>
+
+  <!-- CLEAN PLANET TOOLBAR (ONLY ORBS, NO SIDE BOXES) -->
+  <nav class="planet-nav" aria-label="Section Planets">
+    <button type="button" class="planet-core" onclick="goSection('about', 'ABOUT', '01')" title="About">
+      <span class="core-num" id="coreNum">01</span>
+      <span class="core-txt" id="coreTxt">ABOUT</span>
+    </button>
+
+    <button type="button" class="sat-btn sat-1 active" data-sec="about" aria-label="01 About" title="01. About" onclick="goSection('about', 'ABOUT', '01')">
+      <span class="sat-orb">01</span>
+    </button>
+
+    <button type="button" class="sat-btn sat-2" data-sec="skills" aria-label="02 Skills" title="02. Skills" onclick="goSection('skills', 'SKILLS', '02')">
+      <span class="sat-orb">02</span>
+    </button>
+
+    <button type="button" class="sat-btn sat-3" data-sec="articles" aria-label="03 Articles" title="03. Articles" onclick="goSection('articles', 'DEV.TO', '03')">
+      <span class="sat-orb">03</span>
+    </button>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="stage">
+    <!-- 01. ABOUT -->
+    <section class="panel active" id="sec-about">
+      <div class="about-grid">
+        <div>
+          <h1 class="hero-name">Tara <span class="surname">Agarwal</span></h1>
+          <p class="bio">
+            Hi, I'm <strong>Tara</strong> — a CS student who loves building clean web apps, simple interfaces, and useful tools. Switch sections from the top bar or planet buttons to explore my skills and Dev.to articles.
+          </p>
+          <div class="btn-group">
+            <button type="button" class="btn-sketch" onclick="goSection('skills', 'SKILLS', '02')">See Skills →</button>
+            <button type="button" class="btn-sketch secondary" onclick="goSection('articles', 'DEV.TO', '03')">Read Articles</button>
+          </div>
+        </div>
+
+        <div class="sketch-photo-frame">
+          <img
+            src="image.png"
+            alt="Tara Agarwal - Student Developer"
+            onerror="this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22><rect width=%22300%22 height=%22300%22 fill=%22%2312382c%22/><circle cx=%22150%22 cy=%22112%22 r=%2244%22 fill=%22%23dfb258%22 stroke=%22%23071b14%22 stroke-width=%223%22/><path d=%22M72 232 Q150 172 228 232%22 fill=%22%23dfb258%22 stroke=%22%23071b14%22 stroke-width=%223%22/><text x=%22150%22 y=%22274%22 font-family=%22monospace%22 font-size=%2213%22 font-weight=%22bold%22 fill=%22%23f2cf82%22 text-anchor=%22middle%22>image.png</text></svg>')"
+          />
+          <div class="photo-caption">
+            <span>TARA // DEV</span>
+            <span class="status-dot" title="Building"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. SKILLS -->
+    <section class="panel" id="sec-skills">
+      <h1>My <span class="gold-hl">Dev Toolkit.</span></h1>
+
+      <div class="filter-row">
+        <button type="button" class="chip-btn active" onclick="showSkills('all', this)">All</button>
+        <button type="button" class="chip-btn" onclick="showSkills('frontend', this)">Frontend</button>
+        <button type="button" class="chip-btn" onclick="showSkills('backend', this)">Backend</button>
+      </div>
+
+      <div class="skills-grid" id="skillsWrap"></div>
+    </section>
+
+    <!-- 03. DEV.TO ARTICLES (TITLE + LIKES + DIRECT LINK) -->
+    <section class="panel" id="sec-articles">
+      <h1>Dev.to <span class="gold-hl">Articles.</span></h1>
+
+      <div class="articles-list" id="articlesWrap">
+        <div class="article-box">
+          <div>
+            <div class="art-meta">DEV.TO • @STAR123</div>
+            <h3>Loading articles...</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="devto-profile-row">
+        <a class="btn-sketch secondary" href="https://dev.to/star123" target="_blank" rel="noopener noreferrer">View All on Dev.to ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DEVTO_USERNAME = 'star123';
+
+    /* Section Switching */
+    function goSection(id, label, num) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('sec-' + id).classList.add('active');
+
+      document.querySelectorAll('.sat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-sec') === id);
+      });
+
+      document.querySelectorAll('.top-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-top') === id);
+      });
+
+      if (label) document.getElementById('coreTxt').textContent = label;
+      if (num) document.getElementById('coreNum').textContent = num;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* Skills */
+    const mySkills = [
+      { name: 'HTML5 & CSS3', pct: 95, cat: 'frontend' },
+      { name: 'JavaScript', pct: 90, cat: 'frontend' },
+      { name: 'React', pct: 85, cat: 'frontend' },
+      { name: 'Node.js', pct: 84, cat: 'backend' },
+      { name: 'Python', pct: 88, cat: 'backend' },
+      { name: 'Git & SQL', pct: 82, cat: 'backend' }
+    ];
+
+    function showSkills(cat, btn) {
+      if (btn) {
+        document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const list = cat === 'all' ? mySkills : mySkills.filter(s => s.cat === cat);
+      document.getElementById('skillsWrap').innerHTML = list.map(s => `
+        <div class="skill-box">
+          <div class="skill-top">${s.name}<span>${s.pct}%</span></div>
+          <div class="sketch-bar"><div class="sketch-fill" style="width:${s.pct}%"></div></div>
+        </div>
+      `).join('');
+    }
+    showSkills('all');
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatArticleDate(dateStr) {
+      if (!dateStr) return 'DEV.TO';
+      const d = new Date(dateStr);
+      if (Number.isNaN(d.getTime())) return 'DEV.TO';
+      return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toUpperCase();
+    }
+
+    /* Fetch top 3 Dev.to Articles (Title + Likes + Direct Link) */
+    async function loadDevtoArticles() {
+      const wrap = document.getElementById('articlesWrap');
+      try {
+        const res = await fetch(`https://dev.to/api/articles?username=${encodeURIComponent(DEVTO_USERNAME)}`);
+        if (!res.ok) throw new Error('Failed to fetch');
+
+        const articles = await res.json();
+        const topThree = Array.isArray(articles) ? articles.slice(0, 3) : [];
+
+        if (!topThree.length) {
+          wrap.innerHTML = `
+            <a class="article-box" href="https://dev.to/${encodeURIComponent(DEVTO_USERNAME)}" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="art-meta">DEV.TO • @${escapeHtml(DEVTO_USERNAME.toUpperCase())}</div>
+                <h3>No published articles yet — Visit Dev.to</h3>
+              </div>
+              <span class="article-arrow">↗</span>
+            </a>
+          `;
+          return;
+        }
+
+        wrap.innerHTML = topThree.map(post => {
+          const dateLabel = formatArticleDate(post.published_at);
+          const likes = post.public_reactions_count ?? post.positive_reactions_count ?? 0;
+
+          return `
+            <a class="article-box" href="${escapeHtml(post.url)}" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="art-meta">
+                  <span>${dateLabel}</span>
+                  <span class="like-badge">♥ ${likes}</span>
+                </div>
+                <h3>${escapeHtml(post.title)}</h3>
+              </div>
+              <span class="article-arrow">↗</span>
+            </a>
+          `;
+        }).join('');
+      } catch (err) {
+        wrap.innerHTML = `
+          <a class="article-box" href="https://dev.to/${encodeURIComponent(DEVTO_USERNAME)}" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="art-meta">DEV.TO • @${escapeHtml(DEVTO_USERNAME.toUpperCase())}</div>
+              <h3>Open Dev.to Profile (@${escapeHtml(DEVTO_USERNAME)})</h3>
+            </div>
+            <span class="article-arrow">↗</span>
+          </a>
+        `;
+      }
+    }
+
+    loadDevtoArticles();
+  </script>
+</body>
+</html>
