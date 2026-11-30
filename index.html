@@ -149,9 +149,7 @@
       box-shadow: 3px 3px 0px var(--shadow-gold);
     }
 
-    /* =======================================================
-       MAIN CONTENT STAGE
-       ======================================================= */
+    
     .stage {
       width: 100%;
       max-width: 880px;
@@ -412,7 +410,7 @@
       border-radius: 999px;
     }
 
-    /* Articles List (Title + Likes + Direct Dev.to Link) */
+    
     .articles-list {
       display: flex;
       flex-direction: column;
@@ -491,9 +489,7 @@
       margin-top: 1.35rem;
     }
 
-    /* =======================================================
-       CLEAN PLANET TOOLBAR (ONLY ROUND ORBS, NO SIDE BOXES)
-       ======================================================= */
+    
     .planet-nav {
       position: fixed;
       right: -36px;
@@ -581,9 +577,7 @@
       box-shadow: 4px 4px 0px var(--ink-dark);
     }
 
-    /* =======================================================
-       TABLET & MOBILE FRIENDLY ADAPTATION
-       ======================================================= */
+    
     @media (max-width: 960px) {
       .stage {
         margin: auto 0;
@@ -690,7 +684,7 @@
 </head>
 <body>
 
-  <!-- TOP SKETCH HEADER BAR -->
+  
   <header class="top-bar">
     <div class="brand-mark">
       <span class="brand-monogram">T</span>
@@ -706,7 +700,7 @@
     </div>
   </header>
 
-  <!-- CLEAN PLANET TOOLBAR (ONLY ORBS, NO SIDE BOXES) -->
+  
   <nav class="planet-nav" aria-label="Section Planets">
     <button type="button" class="planet-core" onclick="goSection('about', 'ABOUT', '01')" title="About">
       <span class="core-num" id="coreNum">01</span>
@@ -726,9 +720,9 @@
     </button>
   </nav>
 
-  <!-- MAIN CONTENT -->
+
   <main class="stage">
-    <!-- 01. ABOUT -->
+
     <section class="panel active" id="sec-about">
       <div class="about-grid">
         <div>
@@ -756,7 +750,6 @@
       </div>
     </section>
 
-    <!-- 02. SKILLS -->
     <section class="panel" id="sec-skills">
       <h1>My <span class="gold-hl">Dev Toolkit.</span></h1>
 
@@ -769,7 +762,7 @@
       <div class="skills-grid" id="skillsWrap"></div>
     </section>
 
-    <!-- 03. DEV.TO ARTICLES (TITLE + LIKES + DIRECT LINK) -->
+    
     <section class="panel" id="sec-articles">
       <h1>Dev.to <span class="gold-hl">Articles.</span></h1>
 
@@ -791,7 +784,7 @@
   <script>
     const DEVTO_USERNAME = 'star123';
 
-    /* Section Switching */
+    
     function goSection(id, label, num) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.getElementById('sec-' + id).classList.add('active');
