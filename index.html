@@ -173,17 +173,21 @@
       width: 100%;
       max-width: 880px;
       margin: 0 auto 0 clamp(1.5rem, 6.5vw, 5.5rem);
-      padding: 2.1rem 11.5rem 5rem 0;
+      padding: 2.1rem 11.5rem 8rem 0;
       position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 4.5rem;
+      gap: 5rem;
     }
 
     .panel {
       display: block;
       scroll-margin-top: 2rem;
+    }
+
+    #sec-articles {
+      min-height: 55vh;
     }
 
     .about-grid {
@@ -584,8 +588,8 @@
     @media (max-width: 960px) {
       .stage {
         margin: 0;
-        padding: 2rem 10rem 4.5rem 1.25rem;
-        gap: 3.5rem;
+        padding: 2rem 10rem 7rem 1.25rem;
+        gap: 4rem;
       }
 
       .about-grid {
@@ -638,12 +642,16 @@
       .stage {
         margin: 0;
         max-width: 100%;
-        padding: 1.35rem 1rem 4rem 1rem;
-        gap: 3rem;
+        padding: 1.35rem 1rem 6rem 1rem;
+        gap: 3.5rem;
       }
 
       .panel {
         scroll-margin-top: 1.25rem;
+      }
+
+      #sec-articles {
+        min-height: 50vh;
       }
 
       h1 {
@@ -857,37 +865,54 @@
       }
     }
 
+    function syncActiveSectionByScroll() {
+      const panels = Array.from(document.querySelectorAll('.panel'));
+      if (!panels.length) return;
+
+      const scrollY = window.scrollY || window.pageYOffset;
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
+
+      if (scrollY + winHeight >= docHeight - 32) {
+        const last = panels[panels.length - 1];
+        setActiveNav(
+          last.getAttribute('data-sec'),
+          last.getAttribute('data-label'),
+          last.getAttribute('data-num')
+        );
+        return;
+      }
+
+      const anchorY = scrollY + winHeight * 0.35;
+      let current = panels[0];
+
+      for (const panel of panels) {
+        const top = panel.offsetTop;
+        if (anchorY >= top) {
+          current = panel;
+        }
+      }
+
+      setActiveNav(
+        current.getAttribute('data-sec'),
+        current.getAttribute('data-label'),
+        current.getAttribute('data-num')
+      );
+    }
+
     function updateScrollProgress() {
       const bar = document.getElementById('scrollProgressBar');
-      if (!bar) return;
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
-      bar.style.width = pct.toFixed(2) + '%';
+      if (bar) {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+        bar.style.width = pct.toFixed(2) + '%';
+      }
+      syncActiveSectionByScroll();
     }
 
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
     window.addEventListener('resize', updateScrollProgress, { passive: true });
     updateScrollProgress();
-
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter(entry => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          const secEl = visible[0].target;
-          setActiveNav(
-            secEl.getAttribute('data-sec'),
-            secEl.getAttribute('data-label'),
-            secEl.getAttribute('data-num')
-          );
-        }
-      },
-      { threshold: [0.25, 0.5, 0.75] }
-    );
-
-    document.querySelectorAll('.panel').forEach(panel => sectionObserver.observe(panel));
 
     const mySkills = [
       { name: 'HTML5 & CSS3', pct: 95, cat: 'frontend' },
@@ -910,6 +935,7 @@
           <div class="sketch-bar"><div class="sketch-fill" style="width:${s.pct}%"></div></div>
         </div>
       `).join('');
+      updateScrollProgress();
     }
     showSkills('all');
 
@@ -947,6 +973,7 @@
               <span class="article-arrow">↗</span>
             </a>
           `;
+          updateScrollProgress();
           return;
         }
 
@@ -978,6 +1005,7 @@
           </a>
         `;
       }
+      updateScrollProgress();
     }
 
     loadDevtoArticles();
