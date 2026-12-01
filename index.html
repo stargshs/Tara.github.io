@@ -31,6 +31,7 @@
     html {
       max-width: 100%;
       overflow-x: hidden;
+      scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
@@ -51,6 +52,25 @@
         radial-gradient(circle at 84% 82%, rgba(36, 107, 84, 0.45), transparent 50%),
         radial-gradient(rgba(251, 245, 232, 0.13) 1.1px, transparent 1.1px);
       background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(7, 27, 20, 0.45);
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      box-shadow: 0 0 10px var(--shadow-gold);
+      transition: width 0.08s linear;
     }
 
     button, a, .article-box, .planet-core, .sat-btn, .chip-btn, .top-link {
@@ -149,34 +169,21 @@
       box-shadow: 3px 3px 0px var(--shadow-gold);
     }
 
-    
     .stage {
       width: 100%;
       max-width: 880px;
-      margin: auto 0 auto clamp(1.5rem, 6.5vw, 5.5rem);
-      padding: 2.1rem 11.5rem 3rem 0;
+      margin: 0 auto 0 clamp(1.5rem, 6.5vw, 5.5rem);
+      padding: 2.1rem 11.5rem 5rem 0;
       position: relative;
       z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5rem;
     }
 
     .panel {
-      display: none;
-    }
-
-    .panel.active {
       display: block;
-      animation: sketchFade 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes sketchFade {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      scroll-margin-top: 2rem;
     }
 
     .about-grid {
@@ -324,7 +331,6 @@
       background: var(--cream-soft);
     }
 
-    /* Skills Section */
     .filter-row {
       display: flex;
       gap: 0.6rem;
@@ -410,7 +416,6 @@
       border-radius: 999px;
     }
 
-    
     .articles-list {
       display: flex;
       flex-direction: column;
@@ -489,7 +494,6 @@
       margin-top: 1.35rem;
     }
 
-    
     .planet-nav {
       position: fixed;
       right: -36px;
@@ -577,11 +581,11 @@
       box-shadow: 4px 4px 0px var(--ink-dark);
     }
 
-    
     @media (max-width: 960px) {
       .stage {
-        margin: auto 0;
-        padding: 2rem 10rem 2.5rem 1.25rem;
+        margin: 0;
+        padding: 2rem 10rem 4.5rem 1.25rem;
+        gap: 3.5rem;
       }
 
       .about-grid {
@@ -597,7 +601,7 @@
 
     @media (max-width: 768px) {
       .top-bar {
-        padding: 0.85rem 0.95rem 0 0.95rem;
+        padding: 0.85rem 0.95rem 0.5rem 0.95rem;
         padding-right: 5.8rem;
         flex-direction: column;
         align-items: flex-start;
@@ -634,7 +638,12 @@
       .stage {
         margin: 0;
         max-width: 100%;
-        padding: 1.35rem 1rem 2.8rem 1rem;
+        padding: 1.35rem 1rem 4rem 1rem;
+        gap: 3rem;
+      }
+
+      .panel {
+        scroll-margin-top: 1.25rem;
       }
 
       h1 {
@@ -684,7 +693,10 @@
 </head>
 <body>
 
-  
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
   <header class="top-bar">
     <div class="brand-mark">
       <span class="brand-monogram">T</span>
@@ -700,7 +712,6 @@
     </div>
   </header>
 
-  
   <nav class="planet-nav" aria-label="Section Planets">
     <button type="button" class="planet-core" onclick="goSection('about', 'ABOUT', '01')" title="About">
       <span class="core-num" id="coreNum">01</span>
@@ -720,15 +731,14 @@
     </button>
   </nav>
 
-
   <main class="stage">
 
-    <section class="panel active" id="sec-about">
+    <section class="panel active" id="sec-about" data-sec="about" data-label="ABOUT" data-num="01">
       <div class="about-grid">
         <div>
           <h1 class="hero-name">Tara <span class="surname">Agarwal</span></h1>
           <p class="bio">
-            Hi, I'm <strong>Tara</strong> — a CS student who loves building clean web apps, simple interfaces, and useful tools. 
+            Hi, I'm <strong>Tara</strong> — a CS student who loves building clean web apps, simple interfaces, and useful tools.
           </p>
           <div class="btn-group">
             <button type="button" class="btn-sketch" onclick="goSection('skills', 'SKILLS', '02')">See Skills →</button>
@@ -750,7 +760,7 @@
       </div>
     </section>
 
-    <section class="panel" id="sec-skills">
+    <section class="panel" id="sec-skills" data-sec="skills" data-label="SKILLS" data-num="02">
       <h1>My <span class="gold-hl">Dev Toolkit.</span></h1>
 
       <div class="filter-row">
@@ -762,8 +772,7 @@
       <div class="skills-grid" id="skillsWrap"></div>
     </section>
 
-    
-    <section class="panel" id="sec-articles">
+    <section class="panel" id="sec-articles" data-sec="articles" data-label="DEV.TO" data-num="03">
       <h1>Dev.to <span class="gold-hl">Articles.</span></h1>
 
       <div class="articles-list" id="articlesWrap">
@@ -783,11 +792,48 @@
 
   <script>
     const DEVTO_USERNAME = 'star123';
+    let scrollAnimFrame = null;
 
-    
-    function goSection(id, label, num) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('sec-' + id).classList.add('active');
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function smoothScrollToY(targetY, duration = 650) {
+      if (scrollAnimFrame) cancelAnimationFrame(scrollAnimFrame);
+
+      const startY = window.scrollY || window.pageYOffset;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const clampedTarget = Math.min(Math.max(0, targetY), maxScroll);
+      const distance = clampedTarget - startY;
+
+      if (Math.abs(distance) < 2) {
+        window.scrollTo(0, clampedTarget);
+        return;
+      }
+
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeInOutCubic(progress);
+
+        window.scrollTo(0, startY + distance * eased);
+
+        if (progress < 1) {
+          scrollAnimFrame = requestAnimationFrame(step);
+        } else {
+          scrollAnimFrame = null;
+        }
+      }
+
+      scrollAnimFrame = requestAnimationFrame(step);
+    }
+
+    function setActiveNav(id, label, num) {
+      document.querySelectorAll('.panel').forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-sec') === id);
+      });
 
       document.querySelectorAll('.sat-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-sec') === id);
@@ -799,11 +845,50 @@
 
       if (label) document.getElementById('coreTxt').textContent = label;
       if (num) document.getElementById('coreNum').textContent = num;
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* Skills */
+    function goSection(id, label, num) {
+      setActiveNav(id, label, num);
+      const target = document.getElementById('sec-' + id);
+      if (target) {
+        const topOffset = window.innerWidth <= 768 ? 20 : 32;
+        const y = target.getBoundingClientRect().top + window.scrollY - topOffset;
+        smoothScrollToY(y, 680);
+      }
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById('scrollProgressBar');
+      if (!bar) return;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      bar.style.width = pct.toFixed(2) + '%';
+    }
+
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('resize', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          const secEl = visible[0].target;
+          setActiveNav(
+            secEl.getAttribute('data-sec'),
+            secEl.getAttribute('data-label'),
+            secEl.getAttribute('data-num')
+          );
+        }
+      },
+      { threshold: [0.25, 0.5, 0.75] }
+    );
+
+    document.querySelectorAll('.panel').forEach(panel => sectionObserver.observe(panel));
+
     const mySkills = [
       { name: 'HTML5 & CSS3', pct: 95, cat: 'frontend' },
       { name: 'JavaScript', pct: 90, cat: 'frontend' },
@@ -843,7 +928,6 @@
       return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toUpperCase();
     }
 
-    /* Fetch top 3 Dev.to Articles (Title + Likes + Direct Link) */
     async function loadDevtoArticles() {
       const wrap = document.getElementById('articlesWrap');
       try {
